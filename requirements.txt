@@ -1,0 +1,11 @@
+# Python 3.11 recommended
+# Versions aligned with the supplied Gastric_SignetRing_M1 XGBoost model.
+
+streamlit>=1.40,<2.0
+numpy>=2.0,<3.0
+pandas==3.0.6
+scikit-learn>=1.5,<2.0
+xgboost==3.2.0
+shap==0.50.0
+matplotlib>=3.8,<4.0
+scipy>=1.13,<2.0

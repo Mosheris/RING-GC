@@ -1,0 +1,83 @@
+{
+  "project": "Gastric_SignetRing_M1",
+  "outcome": "M.stage",
+  "class_mapping": {
+    "0": "M0",
+    "1": "M1"
+  },
+  "features": [
+    "Age",
+    "T.stage",
+    "N.stage",
+    "Surgery",
+    "Radiation",
+    "Marital.status.1",
+    "Marital.status.2"
+  ],
+  "feature_labels": {
+    "Age": "Age (years)",
+    "T.stage": "T Stage",
+    "N.stage": "N Stage",
+    "Surgery": "Surgery of Primary Site",
+    "Radiation": "Radiation",
+    "Marital.status.1": "Marital Status: Single / Unmarried",
+    "Marital.status.2": "Marital Status: Separated / Divorced / Widowed"
+  },
+  "age_standardization": {
+    "method": "z-score",
+    "formula": "(Age - mean) / SD",
+    "mean": 60.78390957446808,
+    "sd": 14.16020800552081,
+    "fit_on": "Training cohort only (n=1504)",
+    "age_90_plus_rule": "Age 90 and above is coded as 90 before standardization."
+  },
+  "encodings": {
+    "T.stage": {
+      "T1": 1,
+      "T2": 2,
+      "T3": 3,
+      "T4": 4
+    },
+    "N.stage": {
+      "N0": 0,
+      "N1": 1,
+      "N2": 2,
+      "N3": 3
+    },
+    "Surgery": {
+      "No surgery (SEER code 00)": 0,
+      "Surgery performed (any other surgery code)": 1
+    },
+    "Radiation": {
+      "No / Unknown / Refused / Recommended, administration unknown": 0,
+      "Beam radiation / Radiation NOS": 1
+    },
+    "Marital.status": {
+      "Married": {
+        "Marital.status.1": 0,
+        "Marital.status.2": 0
+      },
+      "Single / Unmarried": {
+        "Marital.status.1": 1,
+        "Marital.status.2": 0
+      },
+      "Separated / Divorced / Widowed": {
+        "Marital.status.1": 0,
+        "Marital.status.2": 1
+      }
+    }
+  },
+  "classification_threshold": {
+    "value": 0.18295787274837494,
+    "method": "Youden index determined in Training cohort"
+  },
+  "performance": {
+    "training_auc": 0.8600953270774938,
+    "validation_auc": 0.8625562263257576,
+    "training_n": 1504,
+    "validation_n": 644
+  },
+  "xgboost_version": "3.2.0",
+  "random_state": 7,
+  "shap_background_n": 100
+}
